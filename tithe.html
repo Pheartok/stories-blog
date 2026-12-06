@@ -219,10 +219,10 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 11px 22px;
+            padding: 12px 26px;
             background-color: var(--accent);
             color: #111113;
-            font-size: 0.92rem;
+            font-size: 0.95rem;
             font-weight: 600;
             text-decoration: none;
             border: 1px solid transparent;
@@ -239,28 +239,6 @@
 
         .btn-primary:active {
             transform: translateY(1px);
-        }
-
-        .btn-secondary {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 11px 18px;
-            background-color: transparent;
-            color: var(--text-muted);
-            font-family: inherit;
-            font-size: 0.88rem;
-            font-weight: 500;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            cursor: pointer;
-            transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
-        }
-
-        .btn-secondary:hover {
-            color: var(--text);
-            border-color: #4a4a54;
-            background-color: rgba(255, 255, 255, 0.03);
         }
 
         @media (max-width: 600px) {
@@ -281,13 +259,7 @@
                 padding: 24px 18px;
             }
 
-            .paywall-actions {
-                flex-direction: column;
-                width: 100%;
-            }
-
-            .btn-primary,
-            .btn-secondary {
+            .btn-primary {
                 width: 100%;
             }
         }
@@ -450,14 +422,12 @@
         <section id="paywall-gate" class="paywall-gate" aria-label="Continue reading">
             <span class="paywall-label">Continuation Gated</span>
             <h3>Continue Reading Tale I</h3>
-            <p>Unlock <em>The Fifth Tithe</em>, <em>The Ambush</em>, and Brother Robert's closing reflection with a one-time reader support contribution.</p>
+            <p>Unlock <em>The Fifth Tithe</em>, <em>The Ambush</em>, and Brother Robert's closing reflection. You will be returned directly to the full story right after checkout.</p>
+
             <div class="paywall-actions">
-                <a href="https://ko-fi.com/KennethGrass" target="_blank" rel="noopener noreferrer" class="btn-primary">
-                    Support on Ko-fi
-                </a>
-                <button type="button" id="unlock-btn" class="btn-secondary">
+                <a href="https://donate.stripe.com/aFa9AScir4mq8XfarQefC01" class="btn-primary">
                     Unlock Full Tale
-                </button>
+                </a>
             </div>
         </section>
 
@@ -471,32 +441,23 @@
             const STORAGE_KEY = "embersmith_tithe_unlocked";
             const page = document.getElementById("story-page");
             const locked = document.getElementById("story-locked");
-            const unlockBtn = document.getElementById("unlock-btn");
 
             function unlockStory() {
                 page.classList.add("is-unlocked");
                 locked.setAttribute("aria-hidden", "false");
                 try {
                     localStorage.setItem(STORAGE_KEY, "true");
-                } catch (_) {
-                    // Ignore storage restrictions in private/sandboxed contexts
-                }
+                } catch (_) {}
             }
 
             let isSaved = false;
             try {
                 isSaved = localStorage.getItem(STORAGE_KEY) === "true";
-            } catch (_) {
-                isSaved = false;
-            }
+            } catch (_) {}
 
             const params = new URLSearchParams(window.location.search);
             if (isSaved || params.get("unlocked") === "1") {
                 unlockStory();
-            }
-
-            if (unlockBtn) {
-                unlockBtn.addEventListener("click", unlockStory);
             }
         })();
     </script>
